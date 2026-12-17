@@ -1,0 +1,44 @@
+python:
+  image:
+    repository: isolapaul/kubernetes-av8d4j
+    tag: "1.0"
+  replicas: 2
+  servicePort: 5437
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  image: nginx:alpine
+  replicas: 1
+  nodePort: 31331
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+loadGenerator:
+  replicas: 1
+  config:
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

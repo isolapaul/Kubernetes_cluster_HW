@@ -1,0 +1,6 @@
+apiVersion: v2
+name: AV8D4JHW
+description: Nginx frontend, Python backend és terhelésgenerátor
+type: application
+version: 0.1.0
+appVersion: "1.0"

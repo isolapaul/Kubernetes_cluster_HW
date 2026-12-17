@@ -10,12 +10,12 @@ app = Flask(__name__)
 
 @app.get("/api/message")
 def message():
-    return jsonify(message="Knock knock", application="Container-Kubernetes HW")
+    return jsonify(message="Who's there?", application="Container-Kubernetes HW")
 
 
 @app.get("/api/info")
 def info():
-    return jsonify(hostname=socket.gethostname(), version="1.0")
+    return jsonify(hostname=socket.gethostname(), version="2.0")
 
 
 @app.get("/api/compute")
